@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Логи</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }}">
+</head>
+<body class="app-page">
+  <div class="app-bg"></div>
+  <header class="top glass">
+    <div class="user-block">
+      <span class="dot"></span>
+      <span class="user">{{ name }}</span>
+    </div>
+    <form action="{{ url_for('logout') }}" method="post">
+      <button type="submit" class="btn-ghost">Выход</button>
+    </form>
+  </header>
+  <div class="layout">
+    <aside class="glass card sidebar">
+      <h3>Фильтры</h3>
+      <form id="flt" class="filter-form">
+        <label class="field">
+          <span>Ключ</span>
+          <input id="key" placeholder="слово в URL или логе">
+        </label>
+        <label class="field">
+          <span>IP</span>
+          <input id="ip" placeholder="192.168.1.1">
+        </label>
+        <label class="field">
+          <span>Группировка</span>
+          <select id="grp">
+            <option value="">без группировки</option>
+            <option value="ip">по IP</option>
+            <option value="date">по дате</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Дата от</span>
+          <input id="start" type="date">
+        </label>
+        <label class="field">
+          <span>Дата до</span>
+          <input id="stop" type="date">
+        </label>
+        <label class="field">
+          <span>URL</span>
+          <input id="url" placeholder="выберите из списка" readonly>
+        </label>
+        <div class="sidebar-actions">
+          <button type="button" id="clear-url" class="btn-secondary">Сбросить URL</button>
+          <button type="submit" class="btn-primary">Загрузить</button>
+        </div>
+      </form>
+    </aside>
+    <main class="workspace" id="workspace">
+      <section class="glass card load-panel" id="load-panel">
+        <div class="load-info">
+          <p class="load-title" id="state">Ожидание</p>
+          <p class="load-step" id="step">—</p>
+          <div class="load-track"><div class="load-bar" id="bar"></div></div>
+          <div class="load-meta">
+            <span class="badge" id="size">0 B</span>
+            <span class="badge" id="count">0 записей</span>
+          </div>
+        </div>
+      </section>
+      <section class="glass card block">
+        <div class="card-head"><h3>URL</h3></div>
+        <ul id="urls" class="list"></ul>
+      </section>
+      <section class="glass card block content-block">
+        <div class="card-head"><h3>Контент</h3></div>
+        <div class="content-split">
+          <ul id="rows" class="list"></ul>
+          <pre id="one">Выберите запись или URL</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='assets/script.js') }}"></script>
+</body>
+</html>

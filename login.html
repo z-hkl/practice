@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Авторизация</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/style.css') }}">
+</head>
+<body class="auth-page">
+  <div class="auth-bg"></div>
+  <main class="glass login-card">
+    <h1>Авторизация</h1>
+    <form method="post" class="stack">
+      <label class="field">
+        <span>Логин</span>
+        <input name="name" placeholder="admin" required>
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input name="password" placeholder="••••••••" type="password" required>
+      </label>
+      <button type="submit" class="btn-auth">Войти</button>
+    </form>
+    {% if bad %}<p class="bad">{{ bad }}</p>{% endif %}
+  </main>
+</body>
+</html>
